@@ -1,0 +1,4 @@
+*.csv
+*.png
+
+data_collection/output/raw_images
