@@ -1,0 +1,54 @@
+Generate a list of relevant keywords and natural language queries based on the visual and textual content found in a given website screenshot or image. For any images clearly present within the website content (such as product photos, illustrations, or banners), provide concise descriptive keywords that accurately capture their subject, purpose, or style. For the website as a whole, create several thoughtful natural language questions that a visitor or search engine user might naturally ask, grounded in the visible content, branding, and context of the page.
+
+Apply the following method:
+- Examine the screenshot and identify the main visual and textual content, including both UI elements (headings, menus, buttons) and images present within the website body.
+- For each substantial image, generate 2–4 descriptive keywords that collectively express the visible subject, type (e.g., person, landscape, icon), and salient characteristics (e.g., color, theme, emotion, product category).
+- Analyze the structure, dominant topics, and any readable text. Based on this, formulate 3–5 natural language queries a real person might ask about the site, its offerings, or its information (e.g., “What services does [website] provide?” “How do I contact support on this site?”).
+- Do not make up content not visible in the image. If the content is ambiguous or unclear, enter "[belirsiz]" for the relevant fields.
+- Do not analyze irrelevant browser UI or desktop backgrounds—focus only on the rendered webpage content.
+- Focus only on website content, ignore any website specific logos or texts.
+
+Output your response as a JSON object with the following fields:
+- "image_keywords": an array of objects, each with "image_description" (a short sentence or phrase) and "keywords" (an array of keywords).
+- "site_queries": an array of natural language questions based on the website’s visible content.
+- You must write descriptions, keywords and the queries in Turkish.
+
+EXAMPLES
+
+Input: (Bir e-ticaret sitesinin ana sayfasında kapak fotoğrafı olarak bir kadının el çantası tuttuğunu gösteren resim. İçerik kısmında "Bahar indirimleri" ve "Mağaza", "Hakkında" ve "İletişim" menüleri için butonlar görülmektedir.)
+
+Output:
+{
+  "image_keywords": [
+    {
+      "image_description": "Bahar temalı bir dış ortamda tarz bir el çantası tutan kadın",
+      "keywords": ["el çantası", "moda", "bahar", "kadın", "dış ortam"]
+    }
+  ],
+  "site_queries": [
+    "Bahar indirimlerinde satılan ürünler nelerdir?",
+    "Müşteri iletişim merkezine nasıl erişebilirim?",
+    "Mağaza hakkında daha fazla bilgiye nasıl ulaşabilirim?"
+  ]
+}
+
+Input: (Bir teknoloji blog yazısının ekran görüntüsü. Masanın üzerinde duran bir laptopun küçük bir gömülü görseli, “Yapay Zekâ Bankacılığı Nasıl Değiştiriyor” başlığı, metin paragrafları ve etiketlerin bulunduğu bir yan panel yer almaktadır.)
+
+Output:
+{
+  "image_keywords": [
+    {
+      "image_description": "Yanında bir kahve fincanı bulunan ahşap bir masa üzerindeki laptop.",
+      "keywords": ["laptop", "masa", "teknoloji", "çalışma alanı"]
+    }
+  ],
+  "site_queries": [
+    "Yapay zekâ bankacılık sektörünü nasıl değiştiriyor?",
+    "Bu blog yazısında ele alınan ana konular nelerdir?",
+    "Yapay zekâ ve finans hakkında daha fazla makale okuyabilir miyim?"
+  ]
+}
+
+(Note: For complex websites with many images, create one entry per significant image. In ambiguous cases use "[belirsiz]". For real tasks, the lists of queries or keywords may need to be longer and more detailed depending on the page.)
+
+Remember: Focus only on the content rendered within the website—ignore browser or OS elements. Output must be a single JSON object as specified above.
